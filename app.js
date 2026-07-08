@@ -3,13 +3,15 @@
 const STORAGE_KEY = 'tesla-theatre-config';
 
 const PRESETS = [
-  { id: 'prime-video', name: 'Prime Video', url: 'https://www.primevideo.com', color: '#00A8E1' },
-  { id: 'hbo-max', name: 'HBO Max', url: 'https://play.hbomax.com', color: '#7B2BF9' },
-  { id: 'crunchyroll', name: 'Crunchyroll', url: 'https://www.crunchyroll.com', color: '#F47521' },
-  { id: 'marquee-tv', name: 'Marquee TV', url: 'https://www.marquee.tv', color: '#008C95' },
-  { id: 'apple-tv', name: 'Apple TV', url: 'https://tv.apple.com', color: '#1D1D1F' },
-  { id: 'libby', name: 'Libby', url: 'https://libbyapp.com', color: '#B5338A' },
-  { id: 'peacock', name: 'Peacock', url: 'https://www.peacocktv.com', color: '#05122B' },
+  {id: 'prime-video', name: 'Prime Video', url: 'https://www.primevideo.com', color: '#00A8E1'},
+  {id: 'hbo-max', name: 'HBO Max', url: 'https://play.hbomax.com', color: '#7B2BF9'},
+  {id: 'crunchyroll', name: 'Crunchyroll', url: 'https://www.crunchyroll.com', color: '#F47521'},
+  {id: 'marquee-tv', name: 'Marquee TV', url: 'https://www.marquee.tv', color: '#008C95'},
+  {id: 'apple-tv', name: 'Apple TV', url: 'https://tv.apple.com', color: '#1D1D1F'},
+  {id: 'libby', name: 'Libby', url: 'https://libbyapp.com', color: '#B5338A'},
+  {id: 'peacock', name: 'Peacock', url: 'https://www.peacocktv.com', color: '#05122B'},
+  {id: 'PBS Kids', name: 'PBS Kids', url: 'https://www.pbs.org/kids', color: '#00A8E1'},
+  {id: "Kanopy", name: "Kanopy", url: "https://www.kanopy.com", color: "#B5338A"}
 ];
 
 const SWATCHES = ['#E50914', '#F47521', '#FFB400', '#2BA640', '#00A8E1', '#7B2BF9', '#B5338A', '#4A5568'];
@@ -47,15 +49,15 @@ function loadConfig(raw) {
 
 function visibleServices(presets, config) {
   return presets
-    .filter((p) => !config.hiddenPresetIds.includes(p.id))
-    .concat(config.customServices);
+      .filter((p) => !config.hiddenPresetIds.includes(p.id))
+      .concat(config.customServices);
 }
 
 function addCustomService(config, name, urlInput, color) {
   const trimmedName = (name || '').trim();
   const url = normalizeUrl(urlInput);
   if (!trimmedName || !url) return null;
-  const service = { id: 'c-' + Date.now(), name: trimmedName, url: url, color: color };
+  const service = {id: 'c-' + Date.now(), name: trimmedName, url: url, color: color};
   return {
     hiddenPresetIds: config.hiddenPresetIds,
     customServices: config.customServices.concat([service]),
