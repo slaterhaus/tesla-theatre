@@ -83,3 +83,32 @@ test('loadConfig repairs wrong-typed fields individually', () => {
     customServices: [{ id: 'c-1' }],
   });
 });
+
+const { PRESETS, visibleServices } = require('../app.js');
+
+test('PRESETS contains the 7 spec services in order', () => {
+  assert.deepStrictEqual(
+    PRESETS.map((p) => p.id),
+    ['prime-video', 'hbo-max', 'crunchyroll', 'marquee-tv', 'apple-tv', 'libby', 'peacock']
+  );
+  PRESETS.forEach((p) => {
+    assert.ok(p.name, p.id + ' has a name');
+    assert.match(p.url, /^https:\/\//, p.id + ' has an https url');
+    assert.match(p.color, /^#[0-9A-Fa-f]{6}$/, p.id + ' has a hex color');
+  });
+});
+
+test('visibleServices filters hidden presets and appends customs', () => {
+  const custom = { id: 'c-1', name: 'Dropout', url: 'https://dropout.tv/', color: '#FFB400' };
+  const config = { hiddenPresetIds: ['peacock', 'libby'], customServices: [custom] };
+  const result = visibleServices(PRESETS, config);
+  assert.deepStrictEqual(
+    result.map((s) => s.id),
+    ['prime-video', 'hbo-max', 'crunchyroll', 'marquee-tv', 'apple-tv', 'c-1']
+  );
+});
+
+test('visibleServices with default config returns all presets', () => {
+  const config = { hiddenPresetIds: [], customServices: [] };
+  assert.deepStrictEqual(visibleServices(PRESETS, config), PRESETS);
+});

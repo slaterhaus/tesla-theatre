@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tesla Theatre</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>Theatre</h1>
+    <button id="edit-toggle" type="button">Edit</button>
+  </header>
+  <main id="grid"></main>
+  <section id="add-form" hidden>
+    <h2>Add a service</h2>
+    <div class="form-row">
+      <input id="service-name" type="text" placeholder="Name" autocomplete="off">
+      <input id="service-url" type="text" placeholder="URL (e.g. dropout.tv)" autocomplete="off">
+    </div>
+    <div id="swatch-row"></div>
+    <button id="add-button" type="button">Add</button>
+    <p id="form-error" hidden>Enter a name and a valid URL.</p>
+  </section>
+  <script src="app.js"></script>
+</body>
+</html>

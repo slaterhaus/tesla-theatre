@@ -1,0 +1,140 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #0b0e14;
+  color: #e8eaf0;
+  font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  min-height: 100vh;
+  padding: 24px 32px 48px;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+h1 {
+  font-size: 1.6rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+#edit-toggle {
+  background: #232838;
+  color: #e8eaf0;
+  border: 1px solid #3a4157;
+  border-radius: 10px;
+  font-size: 1.1rem;
+  padding: 10px 24px;
+  cursor: pointer;
+}
+
+#grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+.tile {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 140px;
+  border-radius: 16px;
+  text-decoration: none;
+  color: #ffffff;
+}
+
+.tile-label {
+  font-size: 1.7rem;
+  font-weight: 700;
+  text-align: center;
+  padding: 0 12px;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+
+.tile.hidden-tile {
+  opacity: 0.35;
+}
+
+.tile-remove,
+.tile-restore {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 44px;
+  height: 44px;
+  border-radius: 22px;
+  border: none;
+  background: rgba(0, 0, 0, 0.55);
+  color: #ffffff;
+  font-size: 1.3rem;
+  cursor: pointer;
+}
+
+#add-form {
+  margin-top: 36px;
+  max-width: 640px;
+}
+
+#add-form h2 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+
+.form-row {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.form-row input {
+  flex: 1;
+  background: #161b26;
+  color: #e8eaf0;
+  border: 1px solid #3a4157;
+  border-radius: 10px;
+  font-size: 1.1rem;
+  padding: 12px 14px;
+}
+
+#swatch-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.swatch {
+  width: 44px;
+  height: 44px;
+  border-radius: 22px;
+  border: 3px solid transparent;
+  cursor: pointer;
+}
+
+.swatch.selected {
+  border-color: #ffffff;
+}
+
+#add-button {
+  background: #2f6fed;
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  font-size: 1.1rem;
+  padding: 12px 32px;
+  cursor: pointer;
+}
+
+#form-error {
+  color: #ff7676;
+  margin-top: 12px;
+}
