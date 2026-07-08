@@ -112,3 +112,38 @@ test('visibleServices with default config returns all presets', () => {
   const config = { hiddenPresetIds: [], customServices: [] };
   assert.deepStrictEqual(visibleServices(PRESETS, config), PRESETS);
 });
+
+const { SWATCHES, addCustomService } = require('../app.js');
+
+test('SWATCHES has 8 hex colors', () => {
+  assert.strictEqual(SWATCHES.length, 8);
+  SWATCHES.forEach((c) => assert.match(c, /^#[0-9A-Fa-f]{6}$/));
+});
+
+test('addCustomService appends a normalized custom service', () => {
+  const config = { hiddenPresetIds: ['peacock'], customServices: [] };
+  const result = addCustomService(config, '  Dropout ', 'dropout.tv', '#FFB400');
+  assert.strictEqual(result.customServices.length, 1);
+  const svc = result.customServices[0];
+  assert.strictEqual(svc.name, 'Dropout');
+  assert.strictEqual(svc.url, 'https://dropout.tv/');
+  assert.strictEqual(svc.color, '#FFB400');
+  assert.match(svc.id, /^c-\d+$/);
+  assert.deepStrictEqual(result.hiddenPresetIds, ['peacock']);
+});
+
+test('addCustomService rejects an empty name', () => {
+  const config = { hiddenPresetIds: [], customServices: [] };
+  assert.strictEqual(addCustomService(config, '   ', 'dropout.tv', '#FFB400'), null);
+});
+
+test('addCustomService rejects an invalid URL', () => {
+  const config = { hiddenPresetIds: [], customServices: [] };
+  assert.strictEqual(addCustomService(config, 'Dropout', 'not a url', '#FFB400'), null);
+});
+
+test('addCustomService does not mutate the input config', () => {
+  const config = { hiddenPresetIds: [], customServices: [] };
+  addCustomService(config, 'Dropout', 'dropout.tv', '#FFB400');
+  assert.strictEqual(config.customServices.length, 0);
+});
